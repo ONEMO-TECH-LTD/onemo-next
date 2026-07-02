@@ -8,6 +8,20 @@ export interface DesignState {
   scale: number
 }
 
+export interface ShapePoint {
+  x: number
+  y: number
+}
+
+export type ShapeProfileSource = 'manual' | 'auto' | 'preset'
+
+export interface ShapeProfile {
+  points: ShapePoint[]
+  edgeColors: string[]
+  source: ShapeProfileSource
+  updatedAt: string
+}
+
 export interface SceneSettings {
   exposure: number
   ambientIntensity: number

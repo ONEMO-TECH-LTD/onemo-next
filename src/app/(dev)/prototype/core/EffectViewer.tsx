@@ -37,6 +37,7 @@ interface EffectViewerProps {
   artworkUrl?: string
   designState: DesignState
   isEditing: boolean
+  modelOverride?: React.ReactNode
   /** Studio injects controls (grid, gizmo, selection overlay) as children inside the Canvas */
   children?: React.ReactNode
   /** Fires after Canvas + WebGLRenderer are created. Studio uses this to wire the bridge. */
@@ -154,6 +155,7 @@ export default function EffectViewer({
   artworkUrl,
   designState,
   isEditing,
+  modelOverride,
   children,
   onCreated,
   orbitControlsRef,
@@ -257,7 +259,7 @@ export default function EffectViewer({
               } : undefined}
             />
           ) : null}
-          {config.modelPath ? (
+          {modelOverride ?? (config.modelPath ? (
             <EffectModel
               modelPath={config.modelPath}
               artworkUrl={effectiveArtworkUrl}
@@ -266,7 +268,7 @@ export default function EffectViewer({
               product={config.product}
               onModelReady={onModelReady}
             />
-          ) : null}
+          ) : null)}
         </Suspense>
 
         <OrbitControls

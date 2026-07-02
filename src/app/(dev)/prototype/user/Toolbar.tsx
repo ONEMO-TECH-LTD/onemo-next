@@ -2,7 +2,7 @@
 
 'use client'
 
-import { useRef, useCallback } from 'react'
+import { useRef } from 'react'
 import type { DesignState } from '../types'
 
 const INITIAL_DESIGN: DesignState = { offsetX: 0, offsetY: 0, scale: 1.0 }
@@ -11,6 +11,7 @@ interface ToolbarProps {
   artworkUrl?: string
   isEditing: boolean
   showColors: boolean
+  canEdit?: boolean
   onFile: (file: File) => void
   onToggleEdit: () => void
   onResetDesign: () => void
@@ -21,6 +22,7 @@ export default function Toolbar({
   artworkUrl,
   isEditing,
   showColors,
+  canEdit = true,
   onFile,
   onToggleEdit,
   onResetDesign,
@@ -44,14 +46,14 @@ export default function Toolbar({
           {artworkUrl ? 'Replace' : 'Upload'}
         </button>
 
-        {artworkUrl && (
+        {artworkUrl && canEdit && (
           <button onClick={onToggleEdit}
             style={{ padding: '12px 24px', background: isEditing ? '#2563eb' : '#444', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>
             {isEditing ? 'Done' : 'Edit'}
           </button>
         )}
 
-        {isEditing && (
+        {isEditing && canEdit && (
           <button onClick={onResetDesign}
             style={{ padding: '12px 24px', background: '#666', color: '#fff', border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: 'pointer' }}>
             Reset
